@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>میوه‌فروشی🍎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo-dropdown">
+    <div class="logo">🍉 میوه‌فروشی</div>
+
+    <!-- منوی بازشونده کنار لوگو -->
+    <div class="dropdown-content">
+      <button>سبد خرید</button>
+      <button>مشاهده سفارش‌ها</button>
+      <button>مراکز حضوری</button>
+      <button>تماس با ما</button>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <a href="#">خانه</a>
+    <a href="#">محصولات</a>
+    <a href="#">تخفیف‌ها</a>
+    <a href="#">تماس با ما</a>
+  </nav>
+</header>
+
+
+
+  <!-- 🔹 بنر اصلی -->
+  <section class="hero">
+    <h1>میوه‌های تازه هر روز 🍊</h1>
+    <p>سفارش آنلاین با ارسال سریع و تازه!</p>
+    <button>خرید کنید</button>
+  </section>
+
+  <!-- 🔹 بخش محصولات -->
+  <section class="products">
+    <h2>محصولات پرطرفدار</h2>
+    <div class="line"></div>
+    <div class="product-list">
+      <div class="product-card">
+        <img src="میوه فروشی/سیب.jpg" alt="سیب">
+        <p>سیب قرمز</p>
+      </div>
+      <div class="product-card">
+        <img src="میوه فروشی/موز.jpg" alt="موز">
+        <p>موز</p>
+      </div>
+      <div class="product-card">
+        <img src="میوه فروشی/پرتقال.jpg" alt="پرتقال">
+        <p>پرتقال</p>
+      </div>
+      <div class="product-card">
+        <img src="میوه فروشی/انار.jpg" alt="انار">
+        <p>انار</p>
+      </div>
+    </div>
+  </section>
+  <!-- 🔹 خریدهای قبلی -->
+<h2>🛍️ خریدهای قبلی شما</h2>
+
+  <div class="product-card">
+    <img src="میوه فروشی/سیب.jpg">
+    <h3>سیب قرمز</h3>
+    <button class="add-to-cart-btn">افزودن به سبد خرید</button>
+
+    <div class="popup-box">
+      <h4>چند کیلو می‌خوای؟ 🍎</h4>
+      <input type="number" min="1" placeholder="مثلاً ۲">
+      <button class="confirm-btn">تأیید</button>
+    </div>
+  </div>
+  
+
+  <script>
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      const popup = btn.nextElementSibling;
+
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        document.querySelectorAll('.popup-box').forEach(p => p.style.display = 'none');
+        popup.style.display = 'block';
+      });
+
+      document.addEventListener('click', e => {
+        if (!popup.contains(e.target) && e.target !== btn) {
+          popup.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
